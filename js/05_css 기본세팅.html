@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS 기본세팅_1215</title>
+  <style>
+    .blue{
+      color: blue;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+        /* 2. 별가루 스타일 */
+        .star {
+            position: absolute;
+            color: gold; /* 별 색깔 */
+            font-size: 20px;
+            pointer-events: none; /* 마우스 클릭 방해 안 하게 */
+            animation: fall 1s linear forwards; /* 1초 동안 떨어지게 */
+        }
+
+        /* 3. 떨어지면서 사라지는 애니메이션 */
+        @keyframes fall {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(20px, 100px) rotate(360deg); /* 아래로 떨어짐 */
+                opacity: 0; /* 투명해짐 */
+            }
+        }
+
+
+  </style>
+  <link rel="stylesheet" href="/css/05_css 기본세팅.css">
+</head>
+<body>
+  <p style="color: red; font-size: 30px; font-weight: bold;">이건 빨강이야< </p>
+
+      <!-- css 클래스 적용하기  -->
+  <p class="blue">이건 파랑</p>
+  <p class="blue">이건 파랑??</p>
+  <p class="green">이건 초록초록</p>
+  <p class="purple">이건 보라보라</p>
+
+  <marquee scrollamount="10" direction="left">
+    어서오세요~ MS AI 나모웹데이터~~
+</marquee>
+
+<marquee behavior="alternate" bgcolor="yellow">
+    빙글빙글 돌아가는 짱구의 하루
+</marquee>
+
+  <script>
+        document.addEventListener('mousemove', function(e) {
+            // 1. 별을 만든다 (span 태그 생성)
+            let star = document.createElement('span');
+            star.classList.add('star');
+            
+            // 2. 별 모양 설정 (✨, ★, ❤️ 등으로 바꿔보세요!)
+            star.innerText = '✨'; 
+
+            // 3. 마우스 위치에 별을 놓는다
+            star.style.left = e.pageX + 'px';
+            star.style.top = e.pageY + 'px';
+
+            // 4. 별 크기를 랜덤하게 (재미 요소)
+            let size = Math.random() * 20 + 10; 
+            star.style.fontSize = size + 'px';
+
+            // 5. 화면에 붙인다
+            document.body.appendChild(star);
+
+            // 6. 1초 뒤에 메모리 청소를 위해 삭제한다
+            setTimeout(() => {
+                star.remove();
+            }, 1000);
+        });
+    </script>
+
+
+</body>
+</html>
