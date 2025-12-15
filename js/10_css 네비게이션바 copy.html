@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>flex 연습!</title>
+  <style>
+
+  .container {
+    display: flex;
+    flex-direction: row; /* row-reverse column column-reverse
+    기본 가로 , 가로 역방향, 세로방향, 세로역방향 모바일은 주로 column, pc는 row*/
+    justify-content: center ;    /*축정렬방식 */
+    height: 400;
+    align-items: stretch ;  /*박스 내 세로어디에 위치할지. 꼭 높이가 있어야함*/
+    flex-wrap: wrap;  /*줄바꿈, 넘치면 줄바꾸기 nowrap은 한줄*/
+    gap : 20px, 10px; /*세로 가로 간격. 하나만 쓰면 전체 간격. row-gap, column-gap도 있음 */
+
+  .item {
+    background-color: #3498db;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-weight: bold;
+  }    
+
+    
+}
+</style>
+</head>
+<body>
+    <div class="container">
+    <div class="item">Home</div>
+    <div class="item">Service</div>
+    <div class="item">Contact</div>
+  </div>
+</body>
+</html>
